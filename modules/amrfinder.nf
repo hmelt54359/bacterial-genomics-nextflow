@@ -4,16 +4,16 @@ process AMRFINDER{
 
     input:
     tuple val(sample_id), path(contigs)
-    val organism
-
+    
     output:
     tuple val(sample_id), path("${sample_id}_amr.tsv"), emit: amrfinder
 
     script:
+    def organism_arg = params.organism ? "-O ${params.organism}" : ""
     """
     amrfinder \
     -n ${contigs} \
-    ${organism ? "-O ${organism}" : ""} \
+    ${organism_arg} \
     --name ${sample_id} \
     -o ${sample_id}_amr.tsv
     """

@@ -11,7 +11,7 @@ process BAKTA{
     script:
     """
     bakta \
-    --db /Users/hm/databases/bakta/db-light \
+    --db ${params.bakta_db} \
     --prefix ${sample_id} \
     --output ${sample_id}_annotation \
     ${contigs}
