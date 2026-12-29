@@ -1,6 +1,9 @@
 process FASTP{
+    
     publishDir "results/fastp", mode: 'copy'
-
+    
+    conda "${projectDir}/envs/fastp.yml"
+    
     input:
     tuple val(sample_id), path(reads)
 

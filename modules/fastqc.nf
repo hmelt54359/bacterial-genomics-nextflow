@@ -1,6 +1,8 @@
 process FASTQC {
     
     publishDir "results/fastqc", mode: 'copy'
+    
+    conda "${projectDir}/envs/fastqc.yml"
 
     input:
     tuple val(sample_id), path(reads)

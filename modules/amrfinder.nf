@@ -1,10 +1,12 @@
 process AMRFINDER{
+    
     publishDir "results/amrfinder", mode: 'copy'
-    conda '/Users/hm/miniconda3/envs/amr-env'
+    
+    conda "${projectDir}/envs/amrfinder.yml"
 
     input:
     tuple val(sample_id), path(contigs)
-    
+
     output:
     tuple val(sample_id), path("${sample_id}_amr.tsv"), emit: amrfinder
 
@@ -14,6 +16,7 @@ process AMRFINDER{
     amrfinder \
     -n ${contigs} \
     ${organism_arg} \
+    --database ${params.amrfinder_db} \
     --name ${sample_id} \
     -o ${sample_id}_amr.tsv
     """

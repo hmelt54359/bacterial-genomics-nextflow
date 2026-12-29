@@ -1,6 +1,8 @@
 process BAKTA{
+    
     publishDir "results/bakta", mode: 'copy'
-    conda '/Users/hm/miniconda3/envs/bakta-env'
+    
+    conda "${projectDir}/envs/bakta.yml"
 
     input:
     tuple val(sample_id), path(contigs)
