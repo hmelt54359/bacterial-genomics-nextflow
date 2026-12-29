@@ -1,6 +1,6 @@
 process QUAST {
 
-    publishDir "results/quast", mode: 'copy'
+    publishDir "${params.outdir}/quast", mode: 'copy'
 
     conda "${params.quast_env ?: projectDir + '/envs/quast.yml'}"
 

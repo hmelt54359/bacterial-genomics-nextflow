@@ -1,6 +1,6 @@
 process FASTQC {
     
-    publishDir "results/fastqc", mode: 'copy'
+    publishDir "${params.outdir}/fastqc", mode: 'copy'
     
     conda "${projectDir}/envs/fastqc.yml"
 

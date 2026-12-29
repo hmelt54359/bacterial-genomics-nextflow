@@ -1,6 +1,6 @@
 process SPADES{
     
-    publishDir "results/spades", mode: 'copy'
+    publishDir "${params.outdir}/spades", mode: 'copy'
     
     conda "${projectDir}/envs/spades.yml"
 

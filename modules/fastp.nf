@@ -1,6 +1,6 @@
 process FASTP{
     
-    publishDir "results/fastp", mode: 'copy'
+    publishDir "${params.outdir}/fastp", mode: 'copy'
     
     conda "${projectDir}/envs/fastp.yml"
     

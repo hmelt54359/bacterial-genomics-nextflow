@@ -1,6 +1,6 @@
 process AMRFINDER{
     
-    publishDir "results/amrfinder", mode: 'copy'
+    publishDir "${params.outdir}/amrfinder", mode: 'copy'
     
     conda "${projectDir}/envs/amrfinder.yml"
 

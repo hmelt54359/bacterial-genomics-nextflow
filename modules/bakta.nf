@@ -1,6 +1,6 @@
 process BAKTA{
     
-    publishDir "results/bakta", mode: 'copy'
+    publishDir "${params.outdir}/bakta", mode: 'copy'
     
     conda "${projectDir}/envs/bakta.yml"
 
