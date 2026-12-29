@@ -6,7 +6,7 @@ process SPADES{
     tuple val(sample_id), path(reads)
 
     output:
-    tuple val(sample_id), path("${sample_id}contigs.fasta"), emit: contigs
+    tuple val(sample_id), path("${sample_id}_contigs.fasta"), emit: contigs
 
     script:
     """
