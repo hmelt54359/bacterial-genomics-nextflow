@@ -46,6 +46,14 @@ The same pipeline, run unchanged on two species from public SRA data.
 
 Both assemblies are close to the expected genome size for their species (about 5 Mb). The *E. coli* run shows why the trimming and QC steps matter: its reads had far more adapter content and lower base quality than the *Salmonella* run.
 
+## Example Execution
+
+Successful E. coli pipeline execution using Nextflow's resume
+functionality. Six completed processes were retrieved from cache,
+and MultiQC generated the final report.
+
+![Successful Nextflow E. coli execution](docs/images/nextflow_ecoli_run.png)
+
 ### Resistance profile
 
 The *Salmonella* isolate had no acquired resistance genes or resistance point mutations detected.
