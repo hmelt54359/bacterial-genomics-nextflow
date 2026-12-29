@@ -29,7 +29,7 @@ All samples in one run get the same `--organism`, so run different species separ
 Bioconda has no Apple Silicon build of QUAST. Build an Intel environment once (runs through Rosetta):
 
 ```bash
-CONDA_SUBDIR=osx-64 conda create -p ~/conda-envs/quast -c conda-forge -c bioconda quast=5.3.0
+CONDA_SUBDIR=osx-64 conda create -p ~/conda-envs/quast -c conda-forge -c bioconda quast=5.3.0 python=3.9
 ```
 
 Then add `--quast_env ~/conda-envs/quast` to the run command.
