@@ -1,0 +1,20 @@
+process SPADES{
+    
+    publishDir "results/spades", mode: 'copy'
+    
+    input:
+    tuple val(sample_id), path(reads)
+
+    output:
+    tuple val(sample_id), path("${sample_id}contigs.fasta"), emit: contigs
+
+    script:
+    """
+    spades.py \
+    -1 ${reads[0]} \
+    -2 ${reads[1]} \
+    -o "${sample_id}_assembly"
+
+    cp ${sample_id}_assembly/contigs.fasta ${sample_id}_contigs.fasta
+    """
+}
